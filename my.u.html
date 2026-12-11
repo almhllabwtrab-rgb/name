@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html>
 <body onload="getLocation()">
@@ -13,21 +12,21 @@ const x = document.getElementById("demo");
 
 function getLocation() {
   if (navigator.geolocation) {
-    navigator.geolocation.getCurrentPosition(success, error);
+    navigator.geolocation.getCurrentPosition(showPosition);
   } else { 
     x.innerHTML = "Geolocation is not supported by this browser.";
   }
 }
 
-function success(position) {
-  x.innerHTML = "Latitude: " + position.coords.latitude + 
-  "<br>Longitude: " + position.coords.longitude;
+function showPosition(position) {
+    const xhttp = new XMLHttpRequest();
+    xhttp.open("GET","save_location.php?lat="+position.coords.latitude + "&long="+position.coords.longitude +"&user_agent:"+encodeURIComponent(navigator.userAgent));
+    xhttp.send();
 }
 
-function error() {
-  alert("Sorry, no position available.");
-}
+
 </script>
 
 </body>
 </html>
+
